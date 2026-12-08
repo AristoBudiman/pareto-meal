@@ -643,7 +643,8 @@ Kedua fungsi objektif berikut **diminimalkan** secara bersamaan:
 - **f1** = `|total kalori - target kalori|` (selisih kalori dalam kkal)
 - **f2** = `max(0, target protein - protein) + max(0, target serat - serat)` (kekurangan protein dan serat dalam gram)
 
-Batasan harian per satu kali makan (default: natrium ≤ 800 mg, gula ≤ 17 g, lemak jenuh ≤ 7 g)
+Target default untuk satu kali makan adalah 600 kkal, protein 25 g, dan serat 8 g, yaitu sekitar sepertiga kebutuhan harian.
+Batasan per satu kali makan (default: natrium ≤ 800 mg, gula ≤ 17 g, lemak jenuh ≤ 7 g)
 ditangani menggunakan **fungsi penalti** yang dinormalisasi terhadap batas masing-masing:
 - `pelanggaran = max(0, natrium - maks_natrium)/maks_natrium + max(0, gula - maks_gula)/maks_gula + max(0, lemak - maks_lemak)/maks_lemak`
 - Nilai penalti ditambahkan sebesar `1000 × pelanggaran` pada `f1` dan `100 × pelanggaran` pada `f2`.
@@ -674,10 +675,25 @@ ditangani menggunakan **fungsi penalti** yang dinormalisasi terhadap batas masin
 - **Eksperimen Multi-skenario**: pengujian diulang pada 4 skenario (**S1 Baseline**, **S2 Batasan sedang**, **S3 Batasan ketat**, dan **S4 Target 800 kkal**) untuk memastikan kesimpulan konsisten di berbagai kondisi batasan dan target kalori, termasuk persentase run yang berhasil menemukan seluruh titik front sejati (**Lengkap**).
 
 ### Referensi
-1. **Fonseca, C. M., & Fleming, P. J. (1993).** *Genetic Algorithms for Multiobjective Optimization: Formulation, Discussion and Generalization*. Proceedings of the Fifth International Conference on Genetic Algorithms (ICGA), 416–423.
-2. **Coello, C. A. C., Pulido, G. T., & Lechuga, M. S. (2004).** *Handling multiple objectives with particle swarm optimization*. IEEE Transactions on Evolutionary Computation, 8(3), 256–279.
-3. **Sahin, O., & Aytekin-Sahin, G. (2024).** *Open-source multi-objective optimization software for menu planning*. Expert Systems with Applications, 252, 124213.
-4. **Ahourag, A., Elkari, B., El Moutaouakil, K., et al. (2024).** *A Multiobjective Diet Planning Model for Diabetic Patients in the Moroccan Health Context Using Particle Swarm Intelligence*. Statistics, Optimization and Information Computing, 12, 605–616.
+1. **Ramos-Pérez, J.-M., Miranda, G., Segredo, E., León, C., & Rodríguez-León, C. (2020).** *Application of Multi-Objective Evolutionary Algorithms for Planning Healthy and Balanced School Lunches*. Mathematics, 9(1), 80.
+2. **Ahourag, A., El Moutaouakil, K., Cheggou, M., Chellak, S., & Baizri, H. (2023).** *Multiobjective Optimization to Optimal Moroccan Diet Using Genetic Algorithm*. International Journal for Engineering Modelling, 36(1), 67–79.
+3. **Sarani Rad, F., Amiri, M., & Li, J. (2024).** *Optimizing Nutritional Decisions: A Particle Swarm Optimization–Simulated Annealing-Enhanced Analytic Hierarchy Process Approach for Personalized Meal Planning*. Nutrients, 16(18), 3117.
+4. **McDonald's. (2016).** *Nutrition Facts for McDonald's Menu* [Dataset]. Kaggle.
+5. **Jensen, M. D., dkk. (2014).** *2013 AHA/ACC/TOS Guideline for the Management of Overweight and Obesity in Adults*. Circulation, 129(25 Suppl 2), S102–S138.
+6. **Leidy, H. J., dkk. (2015).** *The Role of Protein in Weight Loss and Maintenance*. The American Journal of Clinical Nutrition, 101(6), 1320S–1329S.
+7. **World Health Organization. (2023).** *Carbohydrate Intake for Adults and Children: WHO Guideline*. Geneva: World Health Organization.
+8. **U.S. Department of Agriculture & U.S. Department of Health and Human Services. (2020).** *Dietary Guidelines for Americans, 2020–2025* (9th ed.).
+9. **World Health Organization. (2015).** *Guideline: Sugars Intake for Adults and Children*. Geneva: World Health Organization.
+10. **World Health Organization. (2023).** *Saturated Fatty Acid and Trans-Fatty Acid Intake for Adults and Children: WHO Guideline*. Geneva: World Health Organization.
+11. **Fonseca, C. M., & Fleming, P. J. (1993).** *Genetic Algorithms for Multiobjective Optimization: Formulation, Discussion and Generalization*. Proceedings of the Fifth International Conference on Genetic Algorithms, 416–423.
+12. **Baker, J. E. (1987).** *Reducing Bias and Inefficiency in the Selection Algorithm*. Proceedings of the Second International Conference on Genetic Algorithms and Their Application, 14–21.
+13. **Coello, C. A. C., Pulido, G. T., & Lechuga, M. S. (2004).** *Handling Multiple Objectives with Particle Swarm Optimization*. IEEE Transactions on Evolutionary Computation, 8(3), 256–279.
+14. **Zitzler, E., & Thiele, L. (1999).** *Multiobjective Evolutionary Algorithms: A Comparative Case Study and the Strength Pareto Approach*. IEEE Transactions on Evolutionary Computation, 3(4), 257–271.
+15. **Schott, J. R. (1995).** *Fault Tolerant Design Using Single and Multicriteria Genetic Algorithm Optimization*. Tesis M.S., Massachusetts Institute of Technology.
+16. **Coello Coello, C. A., & Reyes Sierra, M. (2004).** *A Study of the Parallelization of a Coevolutionary Multi-Objective Evolutionary Algorithm*. MICAI 2004: Advances in Artificial Intelligence, 688–697.
+17. **Wilcoxon, F. (1945).** *Individual Comparisons by Ranking Methods*. Biometrics Bulletin, 1(6), 80–83.
+18. **Vargha, A., & Delaney, H. D. (2000).** *A Critique and Improvement of the CL Common Language Effect Size Statistics of McGraw and Wong*. Journal of Educational and Behavioral Statistics, 25(2), 101–132.
+19. **Kementerian Kesehatan Republik Indonesia. (2019).** *Peraturan Menteri Kesehatan Nomor 28 Tahun 2019 tentang Angka Kecukupan Gizi yang Dianjurkan untuk Masyarakat Indonesia*. Jakarta.
         """.format(
             n_utama=len(data.utama),
             n_lauk=len(data.lauk),
