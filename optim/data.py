@@ -48,7 +48,7 @@ def muat_data(path_csv: str | Path = DEFAULT_CSV_PATH) -> DataMenu:
     tanpa_lauk["Item"] = "(tanpa lauk)"
     lauk = pd.concat([tanpa_lauk, df[df["Category"] == "Snacks & Sides"]])
 
-    # Index dipakai sebagai nomor menu di kromosom
+    # Index dipakai sebagai nomor menu di solusi
     utama = utama.reset_index(drop=True)
     lauk = lauk.reset_index(drop=True)
     minum = minum.reset_index(drop=True)

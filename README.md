@@ -21,7 +21,7 @@ Total ruang pencarian terdiri dari `90 × 14 × 150 = 189.000` kombinasi. Setiap
 - **f1** = `|total kalori - target kalori|` (selisih kalori dalam kkal)
 - **f2** = `max(0, target protein - total protein) + max(0, target serat - total serat)` (kekurangan protein dan serat dalam gram)
 
-Batasan nutrisi per satu kali makan diterapkan pada natrium (default ≤ 800 mg), gula (≤ 17 g), dan lemak jenuh (≤ 7 g). Pelanggaran terhadap ketiga batas tersebut dinormalisasi terhadap masing-masing batasnya lalu ditambahkan sebagai fungsi penalti sebesar `1000 × pelanggaran` pada `f1` dan `100 × pelanggaran` pada `f2`, sehingga solusi yang melanggar selalu kalah dari solusi yang memenuhi seluruh batasan.
+Batasan nutrisi per satu kali makan diterapkan pada natrium (default ≤ 800 mg), gula (≤ 17 g), dan lemak jenuh (≤ 7 g). Pelanggaran terhadap ketiga batas tersebut dinormalisasi terhadap masing-masing batasnya lalu ditambahkan sebagai fungsi penalti sebesar `1000 × pelanggaran` pada `f1` dan `100 × pelanggaran` pada `f2`, sehingga solusi yang melanggar cenderung kalah dari solusi yang memenuhi batasan. Solusi yang masih melanggar dibuang saat Pareto front akhir diambil.
 
 ## Metode
 

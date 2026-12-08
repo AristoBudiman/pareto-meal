@@ -59,7 +59,7 @@ def evaluasi(
     lebih_lemak = np.maximum(lemak - konfig.maks_lemak_jenuh, 0) / konfig.maks_lemak_jenuh
     pelanggaran = lebih_natrium + lebih_gula + lebih_lemak
 
-    # Pengali dibuat besar supaya solusi yang melanggar selalu kalah
+    # Pengali dibuat besar supaya solusi yang melanggar terdorong menjauh dari front
     F = np.column_stack([f1 + 1000 * pelanggaran, f2 + 100 * pelanggaran])
     lolos = pelanggaran == 0
     return F, lolos
